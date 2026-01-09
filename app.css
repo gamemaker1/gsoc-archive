@@ -1,0 +1,75 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar { 
+    width: 6px; 
+}
+
+::-webkit-scrollbar-track { 
+    background: transparent; 
+}
+
+::-webkit-scrollbar-thumb { 
+    background: #e5e7eb; 
+    border-radius: 3px; 
+}
+
+::-webkit-scrollbar-thumb:hover { 
+    background: #d1d5db; 
+}
+
+/* Grid Layout */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 180px 45% 1fr; 
+    width: 100%;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Prose Content Styling */
+.prose-content h1, 
+.prose-content h2 { 
+    font-family: 'Inter', sans-serif; 
+    font-weight: 600; 
+    font-size: 1rem; 
+    margin-top: 1.25rem; 
+    margin-bottom: 0.5rem; 
+    color: #111; 
+}
+
+.prose-content p { 
+    margin-bottom: 0.75rem; 
+    line-height: 1.6; 
+    color: #374151; 
+    font-size: 0.85rem; 
+}
+
+.prose-content ul { 
+    list-style: disc; 
+    padding-left: 1.25rem; 
+    margin-bottom: 0.75rem; 
+    color: #374151; 
+    font-size: 0.85rem; 
+}
+
+.prose-content a { 
+    color: #2563eb; 
+    text-decoration: underline; 
+    text-underline-offset: 2px; 
+}
+
+.prose-content code { 
+    font-family: 'JetBrains Mono', monospace; 
+    background: #f3f4f6; 
+    padding: 1px 3px; 
+    border-radius: 3px; 
+    font-size: 0.8em; 
+}
+
+/* Search Input */
+.search-input { 
+    background: transparent; 
+    border: none; 
+    outline: none; 
+    width: 100%; 
+    font-size: 0.8125rem; 
+}

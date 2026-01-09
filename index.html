@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSoC 2025 Archive</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-white text-gray-900 h-screen flex flex-col font-sans selection:bg-gray-900 selection:text-white overflow-hidden">
+
+    <!-- Navbar -->
+    <header class="flex-none px-6 py-5 border-b border-gray-100 bg-white/95 backdrop-blur-sm z-20">
+        <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-end md:items-center gap-4">
+            
+            <div class="flex items-center gap-10 w-full md:w-auto">
+                <div class="flex flex-col">
+                    <h1 class="text-xl font-bold tracking-tight text-gray-900 leading-none">GSoC 2025 Archive</h1>
+                </div>
+
+                <div class="group relative w-full md:w-96">
+                    <div class="flex items-center gap-3 border-b border-gray-200 py-2 group-focus-within:border-gray-900 transition-colors duration-200">
+                        <svg class="w-4 h-4 text-gray-400 group-focus-within:text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="search" 
+                            class="search-input font-mono text-gray-900 placeholder-gray-400" 
+                            placeholder="Filter by organization, topic, or tags..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6 font-mono text-[10px] font-medium">
+                <span id="status" class="text-gray-400 tabular-nums tracking-wide">LOADING DATA...</span>
+                <div class="flex gap-2">
+                    <button id="prevBtn" class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded hover:bg-gray-100 disabled:opacity-30 transition-colors text-gray-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <button id="nextBtn" class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded hover:bg-gray-100 disabled:opacity-30 transition-colors text-gray-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Table Header -->
+    <div class="flex-none px-6 border-b border-gray-100 bg-gray-50/80 backdrop-blur">
+        <div class="max-w-[1920px] mx-auto grid-layout">
+            <div class="py-2.5 text-[9px] font-mono font-medium text-gray-400 uppercase tracking-widest">Organization</div>
+            <div class="py-2.5 text-[9px] font-mono font-medium text-gray-400 uppercase tracking-widest">Project Description</div>
+            <div class="py-2.5 text-[9px] font-mono font-medium text-gray-400 uppercase tracking-widest">Tech Stack & Tags</div>
+        </div>
+    </div>
+
+    <!-- Main Grid -->
+    <main class="flex-1 overflow-y-auto px-6" id="container">
+        <div class="max-w-[1920px] mx-auto pb-12" id="grid"></div>
+    </main>
+
+    <!-- Modal -->
+    <div id="overlay" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-gray-900/10 backdrop-blur-[2px] transition-opacity"></div>
+        
+        <div class="absolute inset-y-0 right-0 w-full max-w-xl bg-white shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-full border-l border-gray-100" id="panel">
+            
+            <!-- Header -->
+            <div class="flex-none px-6 py-6 border-b border-gray-100 flex items-start bg-white z-10 gap-4">
+                <button id="backBtn" class="mt-1 w-8 h-8 flex-none flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-900 transition-colors" title="Back (or Close)">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                </button>
+
+                <div class="flex-1">
+                    <div class="mb-2">
+                        <span id="org" class="font-mono text-[10px] font-semibold text-gray-500 uppercase tracking-widest"></span>
+                    </div>
+                    <h2 id="title" class="text-lg font-bold text-gray-900 leading-snug font-sans"></h2>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div id="content" class="flex-1 overflow-y-auto px-8 py-8 bg-white">
+                <div id="html" class="prose-content"></div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-100">
+                    <h3 class="font-mono text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-3">All Tags</h3>
+                    <div id="tags" class="flex flex-wrap gap-1.5 font-mono text-[10px]"></div>
+                </div>
+
+                <!-- Similar Projects Section -->
+                <div id="similar" class="mt-10 pt-8 border-t border-gray-100 hidden">
+                    <h3 class="font-mono text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-4">Similar Projects</h3>
+                    <div id="similarList" class="flex flex-col gap-3"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex-none px-8 py-5 bg-gray-50 border-t border-gray-100 flex justify-between items-center">
+                <a id="orgLink" href="#" target="_blank" class="text-xs font-medium text-gray-500 hover:text-gray-900 transition-colors font-sans hover:underline flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+                    Organization
+                </a>
+                <a id="codeLink" href="#" target="_blank" class="bg-gray-900 text-white px-5 py-2.5 rounded-lg text-xs font-semibold hover:bg-black transition-all shadow-sm font-sans flex items-center gap-2">
+                    Source Code 
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

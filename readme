@@ -1,0 +1,15 @@
+gsoc-archive
+============
+
+this app allows you to explore and search all the projects in the gsoc 2025
+program. it is a simple static site that uses json files as its data source.
+
+run the following commands to run the site locally at [http://localhost:8000]. 
+
+    git clone https://github.com/gamemaker1/gsoc-archive.git
+    cd gsoc-archive/
+    python -m http.server
+
+note that the data in organizations.json and projects.json was fetched from
+the summerofcode.withgoogle.com api endpoints. the license for this repository
+covers the code, not the data in these json files.
